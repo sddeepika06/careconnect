@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, User, Send, Loader2, X, MessageCircle, AlertTriangle, ShieldCheck, Heart } from 'lucide-react';
+import { Bot, User, Send, Loader2, X, MessageCircle, AlertTriangle, ShieldCheck, Heart, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Message = {
@@ -21,7 +21,7 @@ export function SymptomChatbotWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: 'Hello! I am your CareConnect AI Assistant. Describe your symptoms for a preliminary assessment.'
+      content: 'Hello! I am your CareConnect AI Assistant. Describe your symptoms for a preliminary assessment and hospital recommendations in Coimbatore.'
     }
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -61,13 +61,13 @@ export function SymptomChatbotWidget() {
           <MessageCircle className="h-6 w-6" />
         </Button>
       ) : (
-        <Card className="w-[320px] sm:w-[400px] h-[500px] flex flex-col shadow-2xl border-primary/20 animate-in slide-in-from-bottom-4 duration-300">
+        <Card className="w-[320px] sm:w-[450px] h-[550px] flex flex-col shadow-2xl border-primary/20 animate-in slide-in-from-bottom-4 duration-300">
           <CardHeader className="bg-primary text-primary-foreground p-4 rounded-t-lg flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
               <div>
-                <CardTitle className="text-sm font-bold">Health Assistant</CardTitle>
-                <CardDescription className="text-[10px] text-primary-foreground/70">Powered by Gemini AI</CardDescription>
+                <CardTitle className="text-sm font-bold">Coimbatore Health Assistant</CardTitle>
+                <CardDescription className="text-[10px] text-primary-foreground/70">Google Gemini AI Engine</CardDescription>
               </div>
             </div>
             <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)} className="text-primary-foreground hover:bg-white/10 h-8 w-8">
@@ -79,7 +79,7 @@ export function SymptomChatbotWidget() {
               <div className="space-y-4 pb-4">
                 {messages.map((msg, i) => (
                   <div key={i} className={cn("flex", msg.role === 'user' ? "justify-end" : "justify-start")}>
-                    <div className={cn("max-w-[85%] rounded-2xl p-3 text-sm shadow-sm", 
+                    <div className={cn("max-w-[90%] rounded-2xl p-3 text-sm shadow-sm", 
                       msg.role === 'user' ? "bg-primary text-primary-foreground rounded-tr-none" : "bg-white border rounded-tl-none")}>
                       {typeof msg.content === 'string' ? (
                         <p className="leading-relaxed">{msg.content}</p>
@@ -91,6 +91,23 @@ export function SymptomChatbotWidget() {
                             </p>
                             <p className="text-xs mt-1 text-muted-foreground">{msg.content.assessment}</p>
                           </div>
+                          
+                          {msg.content.suggestedHospitals && msg.content.suggestedHospitals.length > 0 && (
+                            <div className="pb-2 border-b border-muted/20">
+                              <p className="font-bold text-xs flex items-center gap-1 text-green-600">
+                                <MapPin className="h-3 w-3" /> Recommended Facilities
+                              </p>
+                              <div className="mt-2 space-y-2">
+                                {msg.content.suggestedHospitals.map((hosp, idx) => (
+                                  <div key={idx} className="p-2 bg-muted/30 rounded border text-[11px]">
+                                    <p className="font-bold text-primary">{hosp.name}</p>
+                                    <p className="text-muted-foreground truncate">{hosp.location}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
                           <div>
                             <p className="font-bold text-xs flex items-center gap-1 text-primary">
                               <Heart className="h-3 w-3" /> Next Steps
@@ -111,7 +128,7 @@ export function SymptomChatbotWidget() {
                   <div className="flex justify-start">
                     <div className="bg-white border rounded-2xl p-3 text-xs flex items-center gap-2 shadow-sm">
                       <Loader2 className="h-3 w-3 animate-spin text-primary" />
-                      Analyzing symptoms...
+                      Google AI is analyzing symptoms...
                     </div>
                   </div>
                 )}
@@ -123,7 +140,7 @@ export function SymptomChatbotWidget() {
               <Input 
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="e.g. I have a mild fever..."
+                placeholder="e.g. My child has a high fever..."
                 className="rounded-full text-xs h-9 border-muted"
                 disabled={isLoading}
               />

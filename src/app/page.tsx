@@ -1,8 +1,8 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Heart, Shield, Bot, Calendar, Users, Hospital } from 'lucide-react';
+import { SymptomChatbotWidget } from '@/components/SymptomChatbotWidget';
 
 export default function LandingPage() {
   return (
@@ -128,6 +128,9 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
+
+      {/* Chatbot Widget */}
+      <SymptomChatbotWidget />
 
       {/* Footer */}
       <footer className="border-t py-8 bg-background">

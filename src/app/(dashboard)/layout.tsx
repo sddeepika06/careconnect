@@ -2,23 +2,26 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { 
   Heart, 
   LayoutDashboard, 
   Calendar, 
-  Users, 
   Hospital, 
   Stethoscope, 
   Settings, 
   LogOut,
   Bell,
   Search,
-  Bot
+  Bot,
+  Loader2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
 
 const navItems = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
@@ -30,6 +33,28 @@ const navItems = [
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push('/');
+  };
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
@@ -70,12 +95,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <Button
             variant="ghost"
             className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-            asChild
+            onClick={handleSignOut}
           >
-            <Link href="/">
-              <LogOut className="h-4 w-4" />
-              Sign Out
-            </Link>
+            <LogOut className="h-4 w-4" />
+            Sign Out
           </Button>
         </div>
       </aside>
@@ -101,12 +124,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </Button>
             <div className="flex items-center gap-3 pl-4 border-l">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-semibold">Alex Johnson</p>
-                <p className="text-xs text-muted-foreground">Patient #9821</p>
+                <p className="text-sm font-semibold">{user.email?.split('@')[0] || 'Patient'}</p>
+                <p className="text-xs text-muted-foreground">Active Account</p>
               </div>
               <Avatar className="h-8 w-8 border-2 border-primary/10">
-                <AvatarImage src="https://picsum.photos/seed/user1/100/100" />
-                <AvatarFallback>AJ</AvatarFallback>
+                <AvatarImage src={`https://picsum.photos/seed/${user.uid}/100/100`} />
+                <AvatarFallback>{user.email?.charAt(0).toUpperCase() || 'P'}</AvatarFallback>
               </Avatar>
             </div>
           </div>

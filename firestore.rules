@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CARECONNECT SECURITY RULES PHILOSOPHY
+     *
+     * Core Philosophy: 
+     * This ruleset implements a dual-layer security model for the CareConnect telemedicine portal. 
+     * 1. Public Directory: Hospitals and Doctors are publicly readable to allow for searching and browsing.
+     * 2. Strict User Ownership: User profiles, appointments, and reviews are secured via path-based 
+     *    authorization. Private data is nested under `/users/{userId}` to ensure users only access their own data.
+     *
+     * Data Structure:
+     * - Public: `/hospitals/{hospitalId}`, `/doctors/{doctorId}`
+     * - Private: `/users/{userId}` (Profiles)
+     * - User-Scoped: `/users/{userId}/appointments/{appointmentId}`, `/users/{userId}/doctorReviews/{reviewId}`
+     *
+     * Key Security Decisions:
+     * - Authorization Independence: Relational fields (like userId) are denormalized into subcollection 
+     *   documents (Appointments, Reviews). This allows rules to verify ownership using the auth token 
+     *   and the document data without performing expensive get() lookups on parent documents.
+     * - Relational Integrity: On creation and update, the rules enforce that internal document fields 
+     *   (e.g., userId) remain consistent with the path variables and the authenticated user's ID.
+     * - Prototyping Mode: Logic focuses strictly on WHO can access WHAT. Specific data schemas 
+     *   (types, required fields) are not enforced to allow for rapid frontend iteration.
+     */
+
+    // --- HELPER FUNCTIONS ---
+
+    /** @description Checks if the user is authenticated with any provider. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the user owns the existing document for update/delete operations. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Rules for the primary user profile document.
+     * @path /users/{userId}
+     * @allow Authenticated user (get, list, create, update, delete) if path matches their UID.
+     * @deny Any user attempting to access or modify a profile that does not match their UID.
+     * @principle Path-based ownership and relational consistency for the root user document.
+     */
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for medical appointments scheduled by the user.
+       * @path /users/{userId}/appointments/{appointmentId}
+       * @allow The owning user (get, list, create, update, delete).
+       * @deny Users attempting to view or modify appointments belonging to another userId.
+       * @principle Authorization independence via denormalized userId field and path-based scoping.
+       */
+      match /appointments/{appointmentId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Rules for doctor reviews written by the user.
+       * @path /users/{userId}/doctorReviews/{reviewId}
+       * @allow Public (get, list) for browsing reviews; Authoring user (create, update, delete).
+       * @deny Non-owners attempting to edit or delete a review.
+       * @principle Mixed access: public visibility for content with strict owner-only write permissions.
+       */
+      match /doctorReviews/{reviewId} {
+        // Based on reasoning, reviews are publicly queryable for display on doctor profiles.
+        allow get, list: if true;
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    /**
+     * @description Rules for the directory of healthcare facilities.
+     * @path /hospitals/{hospitalId}
+     * @allow Public (get, list) for all users to browse facilities.
+     * @deny Any user attempting to write (create, update, delete) via the client SDK.
+     * @principle Read-only public directory; management restricted to administrative tools.
+     */
+    match /hospitals/{hospitalId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Rules for the directory of professional doctor profiles.
+     * @path /doctors/{doctorId}
+     * @allow Public (get, list) for all users to search and view profiles.
+     * @deny Any user attempting to write (create, update, delete) via the client SDK.
+     * @principle Read-only public directory; management restricted to administrative tools.
+     */
+    match /doctors/{doctorId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+  }
+}

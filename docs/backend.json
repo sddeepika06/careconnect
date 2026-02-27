@@ -1,0 +1,397 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Stores profile information for a user of the CareConnect telemedicine portal. This entity does not store authentication credentials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's primary email address, used for communication and identification.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The user's date of birth.",
+          "format": "date"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's contact phone number."
+        },
+        "address": {
+          "type": "string",
+          "description": "The user's physical address."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "createdAt"
+      ]
+    },
+    "Hospital": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Hospital",
+      "type": "object",
+      "description": "Represents a healthcare facility listed in the CareConnect directory.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Hospital entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the hospital."
+        },
+        "address": {
+          "type": "string",
+          "description": "The full street address of the hospital."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the hospital is located."
+        },
+        "state": {
+          "type": "string",
+          "description": "The state or province where the hospital is located."
+        },
+        "zipCode": {
+          "type": "string",
+          "description": "The postal code for the hospital's location."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The main contact phone number for the hospital."
+        },
+        "website": {
+          "type": "string",
+          "description": "The official website URL for the hospital.",
+          "format": "uri"
+        },
+        "services": {
+          "type": "string",
+          "description": "A summary or list of primary services offered by the hospital."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "The geographical latitude of the hospital's location."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "The geographical longitude of the hospital's location."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "city",
+        "state",
+        "zipCode",
+        "phoneNumber"
+      ]
+    },
+    "Doctor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Doctor",
+      "type": "object",
+      "description": "Represents a medical doctor available for appointments and listed in the CareConnect system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Doctor entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The doctor's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The doctor's last name."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "The doctor's primary medical specialty (e.g., 'Cardiology', 'Pediatrics')."
+        },
+        "email": {
+          "type": "string",
+          "description": "The doctor's professional email address.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The doctor's professional contact phone number."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A brief biography or professional summary of the doctor."
+        },
+        "education": {
+          "type": "string",
+          "description": "A summary of the doctor's educational background and qualifications."
+        },
+        "experienceYears": {
+          "type": "number",
+          "description": "The number of years of professional medical experience the doctor has."
+        },
+        "hospitalId": {
+          "type": "string",
+          "description": "Reference to the Hospital entity where the doctor is primarily affiliated. (Relationship: Hospital 1:N Doctor)"
+        },
+        "averageRating": {
+          "type": "number",
+          "description": "The average rating received by the doctor from patient reviews."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL to the doctor's professional profile image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "specialty",
+        "email",
+        "hospitalId"
+      ]
+    },
+    "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents a scheduled medical appointment between a user and a doctor in the CareConnect system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Appointment entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile entity of the patient who booked the appointment. (Relationship: UserProfile 1:N Appointment)"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Reference to the Doctor entity scheduled for the appointment. (Relationship: Doctor 1:N Appointment)"
+        },
+        "hospitalId": {
+          "type": "string",
+          "description": "Reference to the Hospital entity affiliated with this appointment. (Relationship: Hospital 1:N Appointment)"
+        },
+        "appointmentDateTime": {
+          "type": "string",
+          "description": "The specific date and time when the appointment is scheduled.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the appointment (e.g., 'scheduled', 'completed', 'canceled', 'rescheduled')."
+        },
+        "type": {
+          "type": "string",
+          "description": "The method or nature of the appointment (e.g., 'video call', 'in-person', 'phone call', 'chat')."
+        },
+        "reasonForVisit": {
+          "type": "string",
+          "description": "A brief description of the user's reason for booking the appointment."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional notes or details relevant to the appointment."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the appointment was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the appointment was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "doctorId",
+        "hospitalId",
+        "appointmentDateTime",
+        "status",
+        "type",
+        "reasonForVisit",
+        "createdAt"
+      ]
+    },
+    "DoctorReview": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DoctorReview",
+      "type": "object",
+      "description": "Stores a patient's review and rating for a specific doctor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the DoctorReview entity."
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Reference to the Doctor entity being reviewed. (Relationship: Doctor 1:N DoctorReview)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile entity of the patient who submitted the review. (Relationship: UserProfile 1:N DoctorReview)"
+        },
+        "appointmentId": {
+          "type": "string",
+          "description": "Reference to the specific Appointment entity this review pertains to. (Relationship: Appointment 1:N DoctorReview)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The numerical rating given by the user, typically on a scale (e.g., 1 to 5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The textual comment or feedback provided by the user."
+        },
+        "reviewDate": {
+          "type": "string",
+          "description": "Timestamp indicating when the review was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "doctorId",
+        "userId",
+        "appointmentId",
+        "rating",
+        "reviewDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores the profile information for a specific user. The document ID (`userId`) must match the authenticated user's `request.auth.uid`. This provides private, path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching `request.auth.uid`."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/hospitals/{hospitalId}",
+        "definition": {
+          "entityName": "Hospital",
+          "schema": {
+            "$ref": "#/backend/entities/Hospital"
+          },
+          "description": "Stores details about individual healthcare facilities. This collection is publicly accessible for browsing, enabling QAPs for listing.",
+          "params": [
+            {
+              "name": "hospitalId",
+              "description": "The unique identifier of the hospital."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/doctors/{doctorId}",
+        "definition": {
+          "entityName": "Doctor",
+          "schema": {
+            "$ref": "#/backend/entities/Doctor"
+          },
+          "description": "Stores professional profiles for doctors, affiliated with a hospital. This collection is publicly accessible for browsing and searching, enabling QAPs for listing.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The unique identifier of the doctor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/appointments/{appointmentId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/backend/entities/Appointment"
+          },
+          "description": "Stores scheduled appointments for a specific user. Access is restricted to the `userId` in the path, which must match `request.auth.uid` and the `userId` field in the document for strong ownership and authorization independence. This structure supports QAPs for user-specific appointment lists.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who booked the appointment, matching `request.auth.uid`."
+            },
+            {
+              "name": "appointmentId",
+              "description": "The unique identifier for this specific appointment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/doctorReviews/{reviewId}",
+        "definition": {
+          "entityName": "DoctorReview",
+          "schema": {
+            "$ref": "#/backend/entities/DoctorReview"
+          },
+          "description": "Stores reviews written by a specific user for a doctor following an appointment. Access is restricted to the `userId` in the path for creation/modification, matching `request.auth.uid` and the `userId` field in the document. This ensures authorization independence. Reviews are publicly queryable by `doctorId`, supporting QAPs for public display and doctor-specific review lists.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who submitted the review, matching `request.auth.uid`."
+            },
+            {
+              "name": "reviewId",
+              "description": "The unique identifier for this specific doctor review."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for CareConnect prioritizes secure, scalable, and debuggable access by adhering strictly to the core design principles and mandates. \n\n**Authorization Independence (CRITICAL):**\n1.  **UserProfile:** Each user's profile is stored at `/users/{userId}`, where `{userId}` directly corresponds to the authenticated user's `request.auth.uid`. This makes ownership explicit and authorization simple: `allow read, write: if request.auth.uid == userId;`. No `get()` calls are needed to verify ownership.\n2.  **Appointments:** Appointments are stored in a subcollection under the user's path: `/users/{userId}/appointments/{appointmentId}`. The `Appointment` document itself contains a `userId` field. This denormalization is crucial for authorization independence. Security rules can check `request.auth.uid == userId` (from the path) AND `request.auth.uid == resource.data.userId` without performing any `get()` operations on parent documents. This enables atomic creation of user and appointment documents and simplifies rule evaluation.\n3.  **DoctorReviews:** Reviews follow the same pattern: `/users/{userId}/doctorReviews/{reviewId}`. The `DoctorReview` document also contains the `userId` field. This denormalization ensures that a user can create, read, update, or delete their own review based solely on their UID and the document's content, without needing to retrieve any parent document.\n\n**QAPs (Rules are not Filters):**\nThis design effectively enables secure `list` operations through **Structural Segregation** and **Path-Based Ownership**.\n1.  **Public Collections (Hospitals, Doctors):** Collections like `/hospitals` and `/doctors` are designed for public read access. Their homogeneous security posture (all documents are publicly readable) means rules can simply `allow read;` for all users. This facilitates efficient listing and searching of hospitals and doctors without requiring rules to filter results, which is prohibited by QAPs.\n2.  **Private User Data (UserProfile, Appointments, DoctorReviews):** By placing `UserProfile` at `/users/{userId}` and `Appointments` and `DoctorReviews` under `/users/{userId}/...`, the `list` operations are inherently secure. When a user queries `/users/{request.auth.uid}/appointments`, the database naturally scopes the results to only the documents owned by that user, as enforced by the security rules matching `request.auth.uid` to the path's `{userId}` wildcard. This prevents a user from listing appointments or reviews belonging to another user, making the rules clear and the operations efficient. Doctors can query global `DoctorReview` and `Appointment` collections using their `doctorId` to see associated entries, with rules allowing read access if `request.auth.uid` matches the `doctorId` in the document (for appointments) or a doctor's associated `userId` for reviews, enabling secure data access without filtering within rules."
+  }
+}

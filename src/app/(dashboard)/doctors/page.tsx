@@ -12,59 +12,72 @@ import Link from 'next/link';
 export const doctorsData = [
   {
     id: 1,
-    name: "Dr. Sarah Mitchell",
+    name: "Dr. J.S. Bhuvaneswaran",
     specialty: "Cardiologist",
     hospitalId: "kg-hospital",
     hospitalName: "KG Hospital",
     rating: 4.9,
-    reviews: 156,
-    availability: "Next available: Tomorrow, 9:00 AM",
-    image: "https://picsum.photos/seed/doc2/400/400",
-    experience: "12 Years",
-    bio: "Specializing in interventional cardiology with a focus on preventive care and patient education."
+    reviews: 512,
+    availability: "Next available: Tomorrow, 10:00 AM",
+    image: "https://picsum.photos/seed/doc_jsb/400/400",
+    experience: "25+ Years",
+    bio: "A renowned Interventional Cardiologist in Coimbatore, specializing in complex coronary interventions and preventive cardiology at KG Hospital."
   },
   {
     id: 2,
-    name: "Dr. Robert Chen",
-    specialty: "General Physician",
+    name: "Dr. Mathew Cherian",
+    specialty: "Interventional Radiologist",
     hospitalId: "kmch",
     hospitalName: "KMCH",
-    rating: 4.7,
-    reviews: 210,
-    availability: "Next available: Today, 3:30 PM",
-    image: "https://picsum.photos/seed/doc3/400/400",
-    experience: "8 Years",
-    bio: "Passionate about holistic healthcare and family medicine for patients of all ages."
+    rating: 4.8,
+    reviews: 320,
+    availability: "Next available: Today, 4:00 PM",
+    image: "https://picsum.photos/seed/doc_mathew/400/400",
+    experience: "20+ Years",
+    bio: "Head of Radiology at KMCH, internationally recognized for pioneering work in vascular and interventional radiology."
   },
   {
     id: 3,
-    name: "Dr. Emily Taylor",
-    specialty: "Pediatrician",
+    name: "Dr. P. Guhan",
+    specialty: "Medical Oncologist",
+    hospitalId: "sri-ramakrishna",
+    hospitalName: "Sri Ramakrishna Hospital",
+    rating: 5.0,
+    reviews: 445,
+    availability: "Next available: Wed, May 22",
+    image: "https://picsum.photos/seed/doc_guhan/400/400",
+    experience: "22 Years",
+    bio: "Director of Sri Ramakrishna Institute of Oncology and Research, leading cancer care and research in the region."
+  },
+  {
+    id: 4,
+    name: "Dr. S. Ramalingam",
+    specialty: "Orthopedic Surgeon",
     hospitalId: "psg-hospitals",
     hospitalName: "PSG Hospitals",
-    rating: 5.0,
-    reviews: 94,
+    rating: 4.7,
+    reviews: 215,
     availability: "Next available: Mon, May 20",
-    image: "https://picsum.photos/seed/doc4/400/400",
-    experience: "15 Years",
-    bio: "Expert in childhood developmental health and pediatric nutrition."
+    image: "https://picsum.photos/seed/doc_psg/400/400",
+    experience: "18 Years",
+    bio: "Specializing in joint replacement and trauma surgery, dedicated to providing advanced orthopedic care at PSG Institute."
   }
 ];
 
-const specialties = ["All", "Cardiology", "Dermatology", "General Medicine", "Neurology", "Pediatrics", "Surgery"];
+const specialties = ["All", "Cardiology", "Radiology", "Oncology", "Orthopaedics", "General Medicine"];
 
 export default function DoctorsPage() {
   const [selectedSpecialty, setSelectedSpecialty] = useState("All");
 
   const filteredDoctors = doctorsData.filter(d => 
-    selectedSpecialty === "All" || d.specialty.includes(selectedSpecialty)
+    selectedSpecialty === "All" || d.specialty.toLowerCase().includes(selectedSpecialty.toLowerCase())
   );
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight text-primary">Find a Specialist</h1>
-        <p className="text-muted-foreground">Book appointments with top-rated healthcare professionals in Coimbatore.</p>
+        <p className="text-muted-foreground">Book appointments with Coimbatore's leading healthcare professionals.</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4">

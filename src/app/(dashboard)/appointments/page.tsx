@@ -11,36 +11,36 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 const appointments = [
   {
     id: 1,
-    doctor: "Dr. Sarah Mitchell",
+    doctor: "Dr. J.S. Bhuvaneswaran",
     specialty: "Cardiologist",
     date: "May 15, 2024",
     time: "10:30 AM",
-    location: "Grace Medical Center",
+    location: "KG Hospital",
     status: "Upcoming",
     type: "In-Person",
-    image: "https://picsum.photos/seed/doc2/100/100"
+    image: "https://picsum.photos/seed/doc_jsb/100/100"
   },
   {
     id: 2,
-    doctor: "Dr. Robert Chen",
-    specialty: "General Physician",
+    doctor: "Dr. Mathew Cherian",
+    specialty: "Radiology",
     date: "May 22, 2024",
     time: "2:15 PM",
-    location: "City Health Hospital",
+    location: "KMCH",
     status: "Upcoming",
     type: "Telemedicine",
-    image: "https://picsum.photos/seed/doc3/100/100"
+    image: "https://picsum.photos/seed/doc_mathew/100/100"
   },
   {
     id: 3,
-    doctor: "Dr. Emily Taylor",
-    specialty: "Pediatrician",
+    doctor: "Dr. P. Guhan",
+    specialty: "Oncology",
     date: "April 10, 2024",
     time: "11:00 AM",
-    location: "Pineview Clinic",
+    location: "Sri Ramakrishna Hospital",
     status: "Completed",
     type: "In-Person",
-    image: "https://picsum.photos/seed/doc4/100/100"
+    image: "https://picsum.photos/seed/doc_guhan/100/100"
   }
 ];
 
@@ -50,7 +50,7 @@ export default function AppointmentsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-primary">Your Appointments</h1>
-          <p className="text-muted-foreground">View and manage your scheduled health consultations.</p>
+          <p className="text-muted-foreground">View and manage your scheduled consultations in Coimbatore.</p>
         </div>
         <Button className="bg-primary">Book New Appointment</Button>
       </div>

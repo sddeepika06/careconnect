@@ -18,21 +18,21 @@ import Link from 'next/link';
 const upcomingAppointments = [
   {
     id: 1,
-    doctor: "Dr. Sarah Mitchell",
-    specialty: "Cardiologist",
+    doctor: "Dr. J.S. Bhuvaneswaran",
+    specialty: "Cardiology",
     date: "May 15, 2024",
     time: "10:30 AM",
-    location: "Grace Medical Center",
-    image: "https://picsum.photos/seed/doc2/100/100"
+    location: "KG Hospital",
+    image: "https://picsum.photos/seed/doc_jsb/100/100"
   },
   {
     id: 2,
-    doctor: "Dr. Robert Chen",
-    specialty: "General Physician",
+    doctor: "Dr. Mathew Cherian",
+    specialty: "Radiology",
     date: "May 22, 2024",
     time: "2:15 PM",
-    location: "City Health Hospital",
-    image: "https://picsum.photos/seed/doc3/100/100"
+    location: "KMCH",
+    image: "https://picsum.photos/seed/doc_mathew/100/100"
   }
 ];
 
@@ -41,8 +41,8 @@ export default function PatientDashboard() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-primary">Good Morning, Alex</h1>
-          <p className="text-muted-foreground">Here is what is happening with your health today.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-primary">Welcome Back</h1>
+          <p className="text-muted-foreground">Manage your health interactions and appointments in Coimbatore.</p>
         </div>
         <div className="flex gap-2">
           <Button className="bg-primary" asChild>
@@ -63,7 +63,7 @@ export default function PatientDashboard() {
           </CardHeader>
           <CardContent>
             <p className="text-primary-foreground/80 text-sm mb-4">
-              Feeling unwell? Describe your symptoms to our AI for a preliminary assessment.
+              Feeling unwell? Describe your symptoms for a preliminary assessment and local recommendations.
             </p>
             <Button variant="secondary" className="w-full" asChild>
               <Link href="/symptoms">Try AI Assistant</Link>
@@ -84,7 +84,7 @@ export default function PatientDashboard() {
                 15
               </div>
               <div>
-                <p className="font-semibold">Dr. Sarah Mitchell</p>
+                <p className="font-semibold">Dr. J.S. Bhuvaneswaran</p>
                 <p className="text-xs text-muted-foreground">Cardiology • May 15</p>
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function PatientDashboard() {
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle>Upcoming Appointments</CardTitle>
-              <CardDescription>You have 2 appointments scheduled</CardDescription>
+              <CardDescription>You have 2 consultations scheduled</CardDescription>
             </div>
             <Button variant="ghost" size="sm" className="text-primary" asChild>
               <Link href="/appointments">View All <ArrowRight className="ml-2 h-4 w-4" /></Link>

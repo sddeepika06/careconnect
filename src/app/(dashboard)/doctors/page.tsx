@@ -7,13 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Search, Star, Clock, Calendar, Heart, ShieldCheck, MapPin } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Link from 'next/link';
 
-const doctors = [
+export const doctorsData = [
   {
     id: 1,
     name: "Dr. Sarah Mitchell",
     specialty: "Cardiologist",
-    hospital: "Grace Medical Center",
+    hospitalId: "kg-hospital",
+    hospitalName: "KG Hospital",
     rating: 4.9,
     reviews: 156,
     availability: "Next available: Tomorrow, 9:00 AM",
@@ -25,7 +27,8 @@ const doctors = [
     id: 2,
     name: "Dr. Robert Chen",
     specialty: "General Physician",
-    hospital: "City Health Hospital",
+    hospitalId: "kmch",
+    hospitalName: "KMCH",
     rating: 4.7,
     reviews: 210,
     availability: "Next available: Today, 3:30 PM",
@@ -37,7 +40,8 @@ const doctors = [
     id: 3,
     name: "Dr. Emily Taylor",
     specialty: "Pediatrician",
-    hospital: "Pineview Clinic",
+    hospitalId: "psg-hospitals",
+    hospitalName: "PSG Hospitals",
     rating: 5.0,
     reviews: 94,
     availability: "Next available: Mon, May 20",
@@ -52,11 +56,15 @@ const specialties = ["All", "Cardiology", "Dermatology", "General Medicine", "Ne
 export default function DoctorsPage() {
   const [selectedSpecialty, setSelectedSpecialty] = useState("All");
 
+  const filteredDoctors = doctorsData.filter(d => 
+    selectedSpecialty === "All" || d.specialty.includes(selectedSpecialty)
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight text-primary">Find a Specialist</h1>
-        <p className="text-muted-foreground">Book appointments with top-rated healthcare professionals.</p>
+        <p className="text-muted-foreground">Book appointments with top-rated healthcare professionals in Coimbatore.</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-4">
@@ -84,8 +92,8 @@ export default function DoctorsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {doctors.map((doctor) => (
-          <Card key={doctor.id} className="overflow-hidden group hover:border-primary/20 transition-all">
+        {filteredDoctors.map((doctor) => (
+          <Card key={doctor.id} className="overflow-hidden group hover:border-primary/20 transition-all border-primary/5">
             <div className="flex flex-col sm:flex-row">
               <div className="relative w-full sm:w-48 h-48 sm:h-auto overflow-hidden">
                  <img 
@@ -111,10 +119,10 @@ export default function DoctorsPage() {
                   </div>
                 </div>
                 
-                <div className="flex items-center text-sm text-muted-foreground">
+                <Link href={`/hospitals/${doctor.hospitalId}`} className="flex items-center text-sm text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
                   <MapPin className="h-3 w-3 mr-1" />
-                  {doctor.hospital}
-                </div>
+                  {doctor.hospitalName}
+                </Link>
 
                 <p className="text-sm text-muted-foreground line-clamp-2">
                   {doctor.bio}

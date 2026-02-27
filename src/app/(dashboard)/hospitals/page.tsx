@@ -7,11 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Search, MapPin, Phone, Star, Info } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const hospitalsData = [
+export const hospitalsData = [
   {
-    id: 1,
+    id: "kg-hospital",
     name: "KG Hospital & Post Graduate Medical Institute",
     location: "Government Arts College Road, Coimbatore",
     contact: "+91 422 221 2121",
@@ -22,7 +23,7 @@ const hospitalsData = [
     imageHint: "hospital building"
   },
   {
-    id: 2,
+    id: "kmch",
     name: "Kovai Medical Center and Hospital (KMCH)",
     location: "Avinashi Road, Coimbatore",
     contact: "+91 422 432 3333",
@@ -33,7 +34,7 @@ const hospitalsData = [
     imageHint: "medical center"
   },
   {
-    id: 3,
+    id: "psg-hospitals",
     name: "PSG Hospitals",
     location: "Avinashi Road, Peelamedu, Coimbatore",
     contact: "+91 422 257 0170",
@@ -44,7 +45,7 @@ const hospitalsData = [
     imageHint: "pediatric clinic"
   },
   {
-    id: 4,
+    id: "sri-ramakrishna",
     name: "Sri Ramakrishna Hospital",
     location: "Sarojini Naidu Road, Siddhapudur, Coimbatore",
     contact: "+91 422 450 0000",
@@ -85,7 +86,7 @@ export default function HospitalsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredHospitals.map((hospital) => (
-          <Card key={hospital.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col group">
+          <Card key={hospital.id} className="overflow-hidden hover:shadow-md transition-shadow flex flex-col group border-primary/5">
             <div className="relative h-48 w-full overflow-hidden">
               <Image 
                 src={hospital.image} 
@@ -105,7 +106,7 @@ export default function HospitalsPage() {
               </div>
               <div className="flex items-center text-sm text-muted-foreground mt-2">
                 <MapPin className="h-3 w-3 mr-1 shrink-0" />
-                <span className="truncate">{hospital.location}</span>
+                <span className="truncate text-xs">{hospital.location}</span>
               </div>
             </CardHeader>
             <CardContent className="p-4 pt-4 flex-1">
@@ -117,15 +118,13 @@ export default function HospitalsPage() {
                     </Badge>
                   ))}
                 </div>
-                <div className="flex items-center text-sm">
-                  <Phone className="h-3 w-3 mr-2 text-primary shrink-0" />
-                  <span className="text-muted-foreground">{hospital.contact}</span>
-                </div>
               </div>
             </CardContent>
             <CardFooter className="p-4 pt-0 gap-2">
-              <Button variant="outline" className="flex-1 text-xs">
-                <Info className="h-3 w-3 mr-1" /> Details
+              <Button variant="outline" className="flex-1 text-xs" asChild>
+                <Link href={`/hospitals/${hospital.id}`}>
+                  <Info className="h-3 w-3 mr-1" /> Details
+                </Link>
               </Button>
               <Button className="flex-1 text-xs bg-primary">
                 Book Visit

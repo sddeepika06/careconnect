@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Heart, Loader2 } from 'lucide-react';
 import { useAuth, useUser, initiateEmailSignUp } from '@/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
@@ -22,6 +23,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -32,13 +34,24 @@ export default function RegisterPage() {
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      // Basic client-side check
+      toast({
+        variant: "destructive",
+        title: "Registration Error",
+        description: "Passwords do not match.",
+      });
       return;
     }
     setIsSubmitting(true);
-    initiateEmailSignUp(auth, email, password);
-    // In a real app, you would also save the names to a 'users' collection in Firestore
-    // For now, we focus on the Auth validation
+    
+    initiateEmailSignUp(auth, email, password)
+      .catch((error) => {
+        setIsSubmitting(false);
+        toast({
+          variant: "destructive",
+          title: "Registration Failed",
+          description: error.message || "An error occurred during registration.",
+        });
+      });
   };
 
   if (isUserLoading || user) {
